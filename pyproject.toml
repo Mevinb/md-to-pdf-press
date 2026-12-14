@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "md-to-pdf-press"
+version = "0.1.0"
+description = 'Offline, zero-token Markdown-to-PDF desktop studio and CLI with automatic Arabic RTL / English LTR BiDi isolation, vector Mermaid diagrams, GitHub Alerts, and merged book TOCs.'
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Tarik", email = "209460571+tarikra1@users.noreply.github.com"}
+]
+keywords = ["open-source", "python", "cli", "ai-agents", "multilingual", "media-engineering"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+cdp = ["aiohttp>=3.9"]
+
+[project.scripts]
+md2pdf-press = "md_to_pdf_press.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tarikra1/md-to-pdf-press"
+Repository = "https://github.com/tarikra1/md-to-pdf-press"
+Issues = "https://github.com/tarikra1/md-to-pdf-press/issues"
+Changelog = "https://github.com/tarikra1/md-to-pdf-press/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
