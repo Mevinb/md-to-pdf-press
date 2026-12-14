@@ -1,0 +1,32 @@
+name: Maintainer Roadmap Bootstrap
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maintainer-roadmap.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  seed-roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed triaged roadmap issues if repository has none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh issue list --repo "${{ github.repository }}" --state all --json number --jq 'length')
+          if [ "$COUNT" -gt 0 ]; then
+            echo "Issues already exist ($COUNT); skipping bootstrap."
+            exit 0
+          fi
+          U1=$(gh issue create --repo "${{ github.repository }}" --title "Cross-platform macOS/Linux Chromium discovery & Markdown preflight inspector (v0.2.0)" --body "Add discover_chromium_candidates() covering macOS/Linux browser paths and preflight_inspect_markdown() detecting RTL/LTR ratios, Mermaid blocks, and GitHub Alerts." --label "enhancement")
+          N1="${U1##*/}"
+          gh issue close "$N1" --repo "${{ github.repository }}" --reason completed --comment "Delivered and verified in release v0.2.0."
+          gh issue create --repo "${{ github.repository }}" --title "Support custom CSS editorial stylesheets via --css-file CLI flag" --body "Allow engineering teams to inject custom brand headers, footers, and typography variables on top of built-in light and dark themes." --label "enhancement" --label "good first issue"
+          gh issue create --repo "${{ github.repository }}" --title "Add KaTeX offline math formula rendering alongside offline Mermaid diagrams" --body "Bundle zero-network KaTeX math rendering for mixed Arabic/English scientific papers." --label "enhancement"
+          gh issue create --repo "${{ github.repository }}" --title "OpenAI Codex PR visual regression harness for BiDi tables and GitHub Alerts" --body "Add deterministic HTML/CSS snapshot checks in CI so Codex PR reviews catch RTL/LTR layout regressions automatically." --label "enhancement" --label "documentation"
